@@ -13,7 +13,6 @@ export const CONTRIBUTION_TYPES = [
   'HACKATHON',
   'OPEN_SOURCE_PROJECT',
   'VIDEO_PODCAST',
-  'FORUM',
   'OTHER',
 ];
 
@@ -71,7 +70,7 @@ function extractContributionsList(json) {
 
 function hasMorePages(json, page, pageItems) {
   if (!pageItems.length) return false;
-  if (json && typeof json === 'object') {
+  if (json && typeof json === 'object' && !Array.isArray(json)) {
     if (typeof json.hasNextPage === 'boolean') return json.hasNextPage;
     if (typeof json.nextPage === 'number') return json.nextPage > page;
     if (json.nextPage) return true;
