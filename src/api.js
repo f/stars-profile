@@ -97,8 +97,7 @@ function normalizeContribution(item) {
 }
 
 function buildPayload(items) {
-  const normalized = items.map(normalizeContribution);
-  return normalized.length === 1 ? normalized[0] : normalized;
+  return { data: items.map(normalizeContribution) };
 }
 
 export async function fetchExistingContributions(token) {
