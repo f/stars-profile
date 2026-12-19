@@ -87,4 +87,65 @@ const feedback = plan({
 })[0];
 assert.equal(feedback.status, "review");
 assert.ok(!JSON.stringify(feedback).includes(row.evidence));
+type Draft = Input["candidates"][number];
+function check(candidate: Draft, existing: Input["existing"] = []) {
+  const result = plan({ ...input, existing, candidates: [candidate] })[0];
+  return "reason" in result ? result.reason : result.status;
+}
+const coach: Draft = {
+  ...row,
+  program: "mvp",
+  type: "Mentorship/Coaching",
+  url: undefined,
+};
+assert.equal(check(coach), "review");
+assert.equal(
+  check({ ...coach, verified: false }),
+  "incomplete evidence or fields",
+);
+assert.equal(check({ ...coach, program: "rd" }), "missing public link");
+const article: Draft = { ...row, program: "mvp", type: "Article" };
+for (
+  const metrics of [{}, { distribution: 400 }, { estimatedReaders: 200 }, {
+    agentReviews: 3,
+  }, { readers: 0 }]
+) {
+  assert.equal(check({ ...article, metrics }), "measured readership required");
+}
+assert.equal(check({ ...article, metrics: { readers: 30 } }), "review");
+assert.equal(check({ ...article, metrics: { readers: -1 } }), "invalid metric");
+assert.equal(
+  check({ ...article, url: undefined, metrics: { readers: 30 } }),
+  "missing public link",
+);
+assert.equal(check({ ...article, program: "rd" }), "review");
+const topic = "https://example.org/design";
+const collection = {
+  ...row,
+  outcomeUrls: [topic, "https://example.org/session"],
+};
+const followup = {
+  ...row,
+  id: "implementation",
+  url: "https://example.org/code",
+  outcomeUrls: [topic + "/?utm_medium=email"],
+};
+assert.equal(check(followup, [collection]), "covered outcome");
+assert.equal(
+  check({ ...followup, outcomeUrls: [topic, topic + "#new"] }, [collection]),
+  "partial overlap",
+);
+assert.equal(
+  check({ ...followup, outcomeUrls: [topic + "#new"] }, [collection]),
+  "review",
+);
+assert.equal(
+  check({ ...followup, url: topic, outcomeUrls: [] }, [collection]),
+  "possible duplicate",
+);
+assert.equal(check({ ...followup, program: "gde" }, [collection]), "review");
+const overlap = plan({ ...input, candidates: [collection, followup] })[1];
+assert.ok("matchedIds" in overlap);
+assert.deepEqual(overlap.matchedIds, ["stars:talk-1"]);
+assert.ok(!JSON.stringify(overlap).includes(topic));
 console.log("Contribution planner checks passed");

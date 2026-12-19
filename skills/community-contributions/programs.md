@@ -19,7 +19,7 @@ Audit existing activities in the correct expert profile and cycle. For public wo
 
 ## Microsoft MVP
 
-Select the MVP context and audit its own activity history. Match contribution type, technology area, date, role, description, evidence and any required quantity or reach. Use measured values where required. Distinguish presenting, direct technical mentoring and organizing. Confirm event records and personal activities do not double count the same work. Recommend High Impact based on demonstrated outcomes and current limits. Change selections only with separate explicit approval.
+Select the MVP context and audit its own activity history. Match contribution type, technology area, date, role, description, evidence and any required quantity or reach. For Article, enter measured readers in metrics.readers and retain the measurement source separately. Hold unmeasured articles. For Mentorship/Coaching, a public link is optional when the role and dates are verified. Distinguish presenting, direct technical mentoring and organizing. Confirm event records and personal activities do not double count the same work. Recommend High Impact based on demonstrated outcomes and current limits. Change selections only with separate explicit approval.
 
 ## Microsoft Regional Director
 

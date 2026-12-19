@@ -21,6 +21,8 @@ For each activity capture title, role, actual event date and timezone, evidence 
 
 Assign a stable opaque activity ID per distinct outcome. Group related PRs and cross-posts. Compare existing records by outcome, title, role and date and reuse the same activity ID for matches. Keep separate sessions distinct. Preserve meaningful anchors. Flag ambiguous matches for review. Track each program independently.
 
+For consolidated entries, read the full description and linked work. Populate optional outcomeUrls on existing records and candidates with public permalinks identifying the outcomes actually covered. For example, index the design issue named in a roundup and use that same issue on the implementing PR candidate when both report the same result. A citation alone is insufficient. Exclude unrelated links and private sources. Keep separate release milestones distinct. The planner compares these normalized links within each program and reports matching IDs. Review partial overlaps manually and separate genuinely new work before retrying.
+
 Separate measured human readers, estimated readers, distribution size, attendance, time and agent actions. Record source, observation period and method per metric. Exclude failed or duplicate bot actions. Never add agents to human reach or equate group size with readers. Leave unknowns blank. Keep restricted evidence in its authorized channel. Draft a sanitized summary only where permitted.
 
 ## 3. Convert offline
@@ -49,7 +51,7 @@ Synthetic audit.json example
 }
 ~~~
 
-Use stars, gde, mvp or rd as program keys. Set complete only after a full destination audit. Use verified only when role, date and evidence are confirmed. Omit url for private records. Optional metrics are nonnegative integer readers, estimatedReaders, distribution, agentReviews, agentComments and minutes. Keep supporting notes separately. The planner checks supplied data, not source authenticity. Its review rows are drafts. Complete portal-specific fields manually from the frozen evidence. Resolve holds before re-running. Run tests with deno run scripts/test.ts or node scripts/test.ts.
+Use stars, gde, mvp or rd as program keys. Set complete only after a full destination audit. Use verified only when role, date and evidence are confirmed. Omit url and outcomeUrls for private records. Public MVP Mentorship/Coaching can omit url with verified evidence. MVP Article requires a positive measured readers count. Never substitute estimates, distribution or agent counts. Hold zero or unknown reach for manual review. Optional metrics are nonnegative integer readers, estimatedReaders, distribution, agentReviews, agentComments and minutes. Keep supporting notes separately. The planner checks supplied data, not source authenticity. Its review rows are drafts. Complete portal-specific fields manually from the frozen evidence. Resolve holds before re-running. Run tests with deno run scripts/test.ts or node scripts/test.ts.
 
 ## 4. Review, approve and reconcile
 
